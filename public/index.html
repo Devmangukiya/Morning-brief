@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Morning Brief</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Brief controls">
+        <div>
+          <p class="eyebrow">Research Digest</p>
+          <h1>Morning Brief</h1>
+        </div>
+
+        <form id="brief-form" class="brief-form">
+          <label class="field">
+            <span>Topics</span>
+            <input id="topics" name="topics" autocomplete="off" placeholder="AI, neuroscience, quantum computing">
+          </label>
+
+          <label class="field">
+            <span>Style</span>
+            <select id="digest-style" name="digestStyle">
+              <option value="executive">Executive</option>
+              <option value="deep-dive">Deep dive</option>
+              <option value="bullet-only">Bullet only</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button id="run-button" type="submit">Run Brief</button>
+            <button id="copy-button" type="button" disabled>Copy Markdown</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace" aria-live="polite">
+        <div class="topbar">
+          <div>
+            <p id="status-label" class="status-label">Ready</p>
+            <h2 id="result-title">Today's Brief</h2>
+          </div>
+          <div id="stats" class="stats"></div>
+        </div>
+
+        <nav class="tabs" aria-label="Brief views">
+          <button class="tab active" type="button" data-tab="digest">Digest</button>
+          <button class="tab" type="button" data-tab="news">News</button>
+          <button class="tab" type="button" data-tab="papers">Papers</button>
+          <button class="tab" type="button" data-tab="links">Links</button>
+        </nav>
+
+        <section id="empty-state" class="empty-state">
+          <h3>Ready for the morning scan</h3>
+          <p>Select topics and run a brief.</p>
+        </section>
+
+        <section id="loading-state" class="loading-state hidden">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Fetching sources and composing the digest...</p>
+        </section>
+
+        <section id="error-state" class="error-state hidden"></section>
+
+        <section id="tab-digest" class="tab-panel hidden"></section>
+        <section id="tab-news" class="tab-panel hidden"></section>
+        <section id="tab-papers" class="tab-panel hidden"></section>
+        <section id="tab-links" class="tab-panel hidden"></section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

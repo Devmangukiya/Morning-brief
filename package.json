@@ -1,0 +1,25 @@
+{
+  "name": "morning-brief",
+  "version": "1.0.0",
+  "description": "A morning research and tech/science news digest web app and CLI.",
+  "type": "module",
+  "bin": {
+    "morning-brief": "./index.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "web": "node server.js",
+    "cli": "node index.js",
+    "brief": "node index.js",
+    "dry-run": "node index.js --dry-run",
+    "schedule": "node scheduler.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "dotenv": "^16.4.5",
+    "node-cron": "^4.2.1"
+  }
+}

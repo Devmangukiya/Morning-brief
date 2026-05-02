@@ -1,0 +1,13 @@
+{
+  "topics": ["AI", "neuroscience", "quantum computing"],
+  "max_papers_per_topic": 5,
+  "news_sources": ["google_news", "hackernews"],
+  "delivery_time": "07:00 local",
+  "cron": "0 7 * * *",
+  "digest_style": "executive",
+  "delivery": {
+    "terminal": true,
+    "markdown": false,
+    "webhook": false
+  }
+}
